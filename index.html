@@ -1,0 +1,48 @@
+import React from "react"; import { motion } from "framer-motion"; import { Card, CardContent } from "@/components/ui/card"; import { Button } from "@/components/ui/button"; import { CheckCircle } from "lucide-react";
+
+export default function ImportacaoVintedSite() { const whatsappLink = "https://wa.me/5511969467242?text=Segui%20o%20comprovante,%20me%20manda%20o%20curso%20da%20importação";
+
+return ( <div className="min-h-screen bg-gradient-to-br from-purple-900 via-black to-indigo-900 text-white p-6"> <div className="max-w-5xl mx-auto"> {/* HERO */} <motion.div initial={{ opacity: 0, y: -40 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8 }} className="text-center py-16" > <h1 className="text-4xl md:text-6xl font-bold mb-6 leading-tight"> Aprenda a Importar Roupas de Marca Pelo Vinted </h1> <p className="text-lg md:text-xl text-gray-300 max-w-3xl mx-auto mb-8"> Descubra o passo a passo completo para comprar roupas de marcas famosas na Europa pagando barato e recebendo no Brasil com segurança. Mesmo que você nunca tenha importado antes. </p> <div className="text-4xl font-bold mb-6">R$ 49,90</div> <Button onClick={() => window.open("#pagamento", "_self")} className="text-lg px-8 py-6 rounded-2xl" > QUERO GARANTIR MEU ACESSO </Button> </motion.div>
+
+{/* BENEFÍCIOS */}
+    <div className="grid md:grid-cols-3 gap-6 mb-16">
+      {["Passo a passo detalhado",
+        "Dicas para evitar taxas desnecessárias",
+        "Como usar redirecionador corretamente",
+        "Como escolher vendedores confiáveis",
+        "Estratégia para pagar mais barato",
+        "Bônus: Dicas para revender no Brasil"
+      ].map((item, index) => (
+        <Card key={index} className="bg-white/10 backdrop-blur-xl border-none rounded-2xl shadow-xl">
+          <CardContent className="p-6 flex items-start gap-3">
+            <CheckCircle className="text-green-400" />
+            <p>{item}</p>
+          </CardContent>
+        </Card>
+      ))}
+    </div>
+
+    {/* SOBRE O CURSO */}
+    <motion.div
+      initial={{ opacity: 0 }}
+      whileInView={{ opacity: 1 }}
+      transition={{ duration: 0.8 }}
+      className="bg-white/10 backdrop-blur-xl rounded-2xl p-10 mb-16 shadow-2xl"
+    >
+      <h2 className="text-3xl font-bold mb-6 text-center">
+        Por Que Esse Curso Vai Te Ajudar?
+      </h2>
+      <p className="text-gray-300 text-lg leading-relaxed text-center">
+        Você vai aprender exatamente como configurar o aplicativo,
+        escolher o país correto, pagar com segurança, usar redirecionador
+        e receber na sua casa no Brasil. Tudo explicado de forma simples,
+        direta e prática.
+      </p>
+    </motion.div>
+
+    {/* PAGAMENTO */}
+    <div
+      id="pagamento"
+      className="bg-green-600 rounded-2xl p-10 text-center shadow-2xl"
+    >
+      <h2 className="text-3xl font-bold mb-4">Pagamento via PIX
